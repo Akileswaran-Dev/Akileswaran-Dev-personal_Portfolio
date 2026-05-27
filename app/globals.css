@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+/* ═══════════════════════════════════════════════════
+   MIDNIGHT INDIGO THEME — Root color tokens
+   Change --c-primary to swap the entire accent color
+═══════════════════════════════════════════════════ */
+:root {
+  /* ── Primary accent ──────────────────────────── */
+  --c-primary:        #818cf8;        /* ← Change this for brand color */
+  --c-primary-dim:    #6366f1;
+  --c-primary-muted:  rgba(129, 140, 248, 0.1);
+  --c-primary-glow:   rgba(129, 140, 248, 0.28);
+  --c-primary-border: rgba(129, 140, 248, 0.22);
+
+  /* ── Secondary accent (cyan) ─────────────────── */
+  --c-accent:   #38bdf8;              /* ← Secondary color */
+  --c-accent-2: #c084fc;             /* ← Tertiary purple */
+
+  /* ── Gradient presets ────────────────────────── */
+  --g-primary: linear-gradient(135deg, #818cf8, #c084fc);
+  --g-text:    linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #38bdf8 100%);
+  --g-glow:    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(129,140,248,0.18), transparent);
+
+  /* ── Background layers ───────────────────────── */
+  --c-bg:       #04040d;
+  --c-bg-2:     #08081c;
+  --c-bg-3:     #0e0e28;
+  --c-surface:  #12122e;
+  --c-surface-2:#1c1c44;
+  --c-surface-3:#242456;
+
+  /* ── Text ────────────────────────────────────── */
+  --c-text-1: #e8e8ff;
+  --c-text-2: #8892b0;
+  --c-text-3: #4a5578;
+  --c-text-4: #2a2f50;
+
+  /* ── Borders ─────────────────────────────────── */
+  --c-border:   rgba(129, 140, 248, 0.07);
+  --c-border-2: rgba(129, 140, 248, 0.15);
+  --c-border-3: rgba(129, 140, 248, 0.3);
+
+  /* ── Semantic ────────────────────────────────── */
+  --c-red:    #f87171;
+  --c-green:  #34d399;
+  --c-amber:  #fbbf24;
+
+  /* ── Typography ──────────────────────────────── */
+  --f-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --f-body:    'Plus Jakarta Sans', sans-serif;
+  --f-mono:    'JetBrains Mono', monospace;
+
+  /* ── Spacing ─────────────────────────────────── */
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   16px;
+  --r-xl:   22px;
+  --r-2xl:  32px;
+  --r-full: 9999px;
+
+  /* ── Easing ──────────────────────────────────── */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+body {
+  font-family: var(--f-body);
+  background: var(--c-bg);
+  color: var(--c-text-1);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Subtle grid overlay — z-index:-1 so it NEVER overlaps content */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--c-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-border) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Subtle top glow — z-index:-1 so it never covers content */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 360px;
+  background: var(--g-glow);
+  pointer-events: none;
+  z-index: -1;
+}
+
+a { text-decoration: none; color: inherit; }
+button { cursor: none; border: none; background: none; font-family: var(--f-body); }
+ul { list-style: none; }
+img, svg { display: block; }
+
+/* Sections must not hide under TopBar */
+section[id] { scroll-margin-top: 60px; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--c-bg-2); }
+::-webkit-scrollbar-thumb { background: var(--c-border-3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--c-primary); }
+::selection { background: var(--c-primary-muted); color: var(--c-primary); }
+
+/* ═══════════════════════════════════════════════════
+   LAYOUT
+═══════════════════════════════════════════════════ */
+.container  { max-width: 1120px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+.section    { padding: 88px 0; position: relative; background: var(--c-bg); overflow: hidden; }
+.section-alt { background: var(--c-bg-2); }
+
+/* Global Section Particles Background */
+.section-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+}
+
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS — SHARED
+═══════════════════════════════════════════════════ */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-primary);
+  margin-bottom: 14px;
+}
+.section-label::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--g-primary);
+}
+
+.section-title {
+  font-family: var(--f-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--c-text-1);
+  line-height: 1.08;
+}
+
+/* Gradient text */
+.grad {
+  background: var(--g-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══════════════════════════════════════════════════
+   GLASS CARD UTILITY
+═══════════════════════════════════════════════════ */
+.glass {
+  background: rgba(18, 18, 46, 0.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid var(--c-border-2);
+}
+
+/* ═══════════════════════════════════════════════════
+   SCROLL REVEAL — Applied via JS hook
+═══════════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.reveal-left.is-visible { opacity: 1; transform: translateX(0); }
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+}
+.reveal-right.is-visible { opacity: 1; transform: translateX(0); }
+
+/* ═══════════════════════════════════════════════════
+   KEYFRAMES
+═══════════════════════════════════════════════════ */
+@keyframes fadeUp   { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn   { from { opacity:0; } to { opacity:1; } }
+@keyframes blink    { 0%,100%{opacity:1;} 50%{opacity:0;} }
+@keyframes spin     { to { transform: rotate(360deg); } }
+@keyframes shimmer  { from { transform:translateX(-100%); } to { transform:translateX(100%); } }
+@keyframes float    { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+@keyframes pulse-ring {
+  0%   { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+@keyframes gradient-shift {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+@media (max-width: 768px) {
+  .section { padding: 64px 0; }
+  .container { padding: 0 20px; }
+}
+
+/* ── SideNav + TopBar desktop layout ── */
+@media (min-width: 769px) {
+  /* Push content right of sidebar */
+  main { padding-left: 68px; }
+}
+
+@media (max-width: 768px) {
+  main { padding-top: 0; }
+}

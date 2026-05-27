@@ -1,0 +1,43 @@
+.btn {
+  position: fixed;
+  bottom: 40px; right: 36px;
+  z-index: 800;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-primary);
+  cursor: none;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px var(--c-border-2);
+  opacity: 0;
+  transform: translateY(16px) scale(0.8);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+  pointer-events: none;
+}
+.btn.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+.btn:hover {
+  background: var(--c-primary);
+  color: #fff;
+  border-color: var(--c-primary);
+  box-shadow: 0 0 24px var(--c-primary-glow), 0 8px 32px rgba(0,0,0,0.4);
+  transform: translateY(-3px);
+}
+
+.ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid var(--c-primary);
+  animation: pulse-ring 2.5s ease infinite;
+}
+@keyframes pulse-ring {
+  0%   { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}

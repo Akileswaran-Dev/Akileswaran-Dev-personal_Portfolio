@@ -1,0 +1,261 @@
+/* ══════════════════════════════════════════
+   LAUNCHPAD — Tabbed Projects Section
+══════════════════════════════════════════ */
+
+.header { margin-bottom: 40px; position: relative; z-index: 1; }
+.sub { color: var(--c-text-2); font-size: 0.95rem; margin-top: 10px; }
+
+/* ══════════════════
+   TABS
+══════════════════ */
+.tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-2);
+  border-radius: var(--r-full);
+  padding: 5px;
+  margin-bottom: 40px;
+  z-index: 1;
+}
+
+/* Sliding bg pill */
+.tabPill {
+  position: absolute;
+  top: 5px; left: 5px;
+  width: calc(50% - 9px);
+  height: calc(100% - 10px);
+  background: var(--g-primary);
+  border-radius: var(--r-full);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 20px var(--c-primary-glow);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 22px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-family: var(--f-body);
+  border-radius: var(--r-full);
+  color: var(--c-text-3);
+  cursor: none;
+  transition: color 0.25s ease;
+  border: none;
+  background: none;
+  white-space: nowrap;
+}
+.tabActive { color: #fff; }
+.tab:not(.tabActive):hover { color: var(--c-text-1); }
+
+.tabCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px; height: 20px;
+  padding: 0 5px;
+  background: rgba(255,255,255,0.12);
+  border-radius: var(--r-full);
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-family: var(--f-mono);
+}
+
+/* ══════════════════
+   GRID
+══════════════════ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Fade transition when switching tabs */
+.fadeIn  { animation: fadeIn  0.35s ease both; }
+.fadeOut { animation: fadeOut 0.2s  ease both; }
+@keyframes fadeIn  { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeOut { from { opacity:1; transform:translateY(0);    } to { opacity:0; transform:translateY(-8px); } }
+
+/* ══════════════════
+   CARD
+══════════════════ */
+.card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-2);
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  cursor: default;
+}
+.card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--acc) 45%, transparent);
+  box-shadow:
+    0 20px 50px rgba(0,0,0,0.4),
+    0 0 0 1px color-mix(in srgb, var(--acc) 20%, transparent),
+    0 0 40px color-mix(in srgb, var(--acc) 10%, transparent);
+}
+
+/* Bottom glowing border line */
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--acc), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card:hover::after { opacity: 1; }
+
+/* ── Image ── */
+.imgWrap {
+  position: relative;
+  width: 100%;
+  height: 170px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.img {
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.card:hover .img { transform: scale(1.06); }
+
+/* Colour tint overlay unique per card */
+.imgGlow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--acc) 12%, transparent) 0%,
+    transparent 60%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.card:hover .imgGlow { opacity: 1; }
+
+/* Hover overlay buttons */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 4, 13, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+.card:hover .overlay { opacity: 1; }
+
+.oBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: rgba(18,18,46,0.92);
+  border: 1px solid var(--c-border-2);
+  border-radius: var(--r-full);
+  color: var(--c-text-1);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: var(--f-body);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+.oBtn:hover {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+  transform: scale(1.06);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--acc) 50%, transparent);
+}
+
+/* BUILD COMPLETE badge */
+.badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--f-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  background: rgba(4, 4, 13, 0.85);
+  border: 1px solid rgba(52,211,153,0.4);
+  border-radius: var(--r-full);
+  color: #34d399;
+  backdrop-filter: blur(8px);
+}
+
+/* ── Card Body ── */
+.body {
+  padding: 16px 16px 18px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.title {
+  font-family: var(--f-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--c-text-1);
+  letter-spacing: -0.02em;
+}
+
+.desc {
+  font-size: 0.79rem;
+  color: var(--c-text-2);
+  line-height: 1.65;
+  flex: 1;
+}
+
+/* Tech stack chips */
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.chip {
+  font-family: var(--f-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  background: var(--c-bg-3);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-full);
+  color: var(--c-text-3);
+  transition: all 0.25s ease;
+}
+.card:hover .chip {
+  border-color: color-mix(in srgb, var(--acc) 35%, transparent);
+  color: var(--acc);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px)  { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px)  {
+  .grid  { grid-template-columns: 1fr; }
+  .tabs  { width: 100%; justify-content: center; }
+  .tab   { padding: 8px 16px; font-size: 0.8rem; }
+}
